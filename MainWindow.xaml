@@ -1,0 +1,109 @@
+<Window x:Class="TouchDisplayMapper.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="触摸屏映射修复工具"
+        Height="560"
+        Width="920"
+        MinHeight="520"
+        MinWidth="780"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,18">
+            <TextBlock Text="触摸屏映射修复工具"
+                       FontSize="28"
+                       FontWeight="SemiBold" />
+            <TextBlock Text="选择真正支持触摸的显示器，程序会打开 Windows 官方设置向导并自动跳过非目标屏幕。"
+                       Margin="0,6,0,0"
+                       FontSize="15"
+                       Foreground="#555555" />
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="1.1*" />
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Header="显示器" Padding="12" Margin="0,0,16,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <ListBox x:Name="DisplayList"
+                             Grid.Row="0"
+                             FontSize="15"
+                             SelectionChanged="DisplayList_SelectionChanged" />
+
+                    <StackPanel Grid.Row="1"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                Margin="0,12,0,0">
+                        <Button x:Name="RefreshButton"
+                                Content="刷新"
+                                Width="96"
+                                Margin="0,0,8,0"
+                                Click="RefreshButton_Click" />
+                        <Button x:Name="ShowNumbersButton"
+                                Content="显示编号"
+                                Width="112"
+                                Click="ShowNumbersButton_Click" />
+                    </StackPanel>
+                </Grid>
+            </GroupBox>
+
+            <GroupBox Grid.Column="1" Header="操作" Padding="12">
+                <StackPanel>
+                    <TextBlock Text="自动跳过屏幕数" FontWeight="SemiBold" />
+                    <TextBlock Text="默认等于目标屏幕编号减 1。若 Windows 向导显示顺序不一致，可手动调整。"
+                               TextWrapping="Wrap"
+                               Margin="0,4,0,8"
+                               Foreground="#666666" />
+                    <TextBox x:Name="SkipCountBox"
+                             Height="32"
+                             FontSize="16"
+                             VerticalContentAlignment="Center" />
+
+                    <Button x:Name="StartMappingButton"
+                            Content="开始映射"
+                            Height="42"
+                            Margin="0,18,0,8"
+                            Click="StartMappingButton_Click" />
+                    <Button x:Name="VerifyButton"
+                            Content="验证触摸"
+                            Height="42"
+                            Margin="0,0,0,8"
+                            Click="VerifyButton_Click" />
+                    <Button x:Name="OpenTabletSettingsButton"
+                            Content="打开平板电脑设置"
+                            Height="42"
+                            Click="OpenTabletSettingsButton_Click" />
+
+                    <Border Background="#F3F5F7"
+                            BorderBrush="#D8DEE4"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="12"
+                            Margin="0,18,0,0">
+                        <TextBlock x:Name="StatusText"
+                                   Text="请选择目标触摸屏。"
+                                   TextWrapping="Wrap"
+                                   FontSize="14" />
+                    </Border>
+                </StackPanel>
+            </GroupBox>
+        </Grid>
+
+        <TextBlock Grid.Row="2"
+                   Margin="0,16,0,0"
+                   Text="提示：Windows 向导到达目标触摸屏后，需要在该屏幕上真实触摸一次。"
+                   Foreground="#555555" />
+    </Grid>
+</Window>
